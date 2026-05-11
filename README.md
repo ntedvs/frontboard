@@ -2,6 +2,8 @@
 
 A tiny macOS menu-bar app that removes the background from whatever image is on your clipboard. Hit the shortcut, get a transparent PNG back on the clipboard.
 
+<video src="https://github.com/ntedvs/frontboard/raw/main/demo.mp4" controls width="640"></video>
+
 - 100% local — no network, no API keys, no telemetry
 - Powered by Apple's Vision framework
 - Default shortcut: ⌃⌥⌘B (customizable)
