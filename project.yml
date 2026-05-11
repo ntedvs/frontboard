@@ -1,0 +1,52 @@
+name: Frontboard
+options:
+  bundleIdPrefix: com.nate
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: N4J9845648
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
+
+targets:
+  Frontboard:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Frontboard
+        excludes:
+          - "Info.plist"
+          - "Frontboard.entitlements"
+          - "Resources/**"
+      - path: Sources/Frontboard/Assets.xcassets
+    info:
+      path: Sources/Frontboard/Info.plist
+      properties:
+        CFBundleName: Frontboard
+        CFBundleDisplayName: Frontboard
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIdentifier: com.nate.Frontboard
+        LSUIElement: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "© 2026 Nate"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nate.Frontboard
+        PRODUCT_NAME: Frontboard
+        CODE_SIGN_ENTITLEMENTS: Sources/Frontboard/Frontboard.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - package: KeyboardShortcuts

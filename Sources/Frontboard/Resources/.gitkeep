@@ -1,0 +1,2 @@
+# Place BGRemover.mlmodelc here (compiled Core ML model) to use a custom background remover.
+# If absent, the app falls back to Vision's built-in VNGenerateForegroundInstanceMaskRequest on macOS 14+.

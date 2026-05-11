@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+Package.resolved
+*.xcodeproj
+DerivedData/
+build/
+build-release/
+dist/
+.DS_Store
